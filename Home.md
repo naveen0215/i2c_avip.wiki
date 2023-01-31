@@ -37,14 +37,14 @@ There are 3 pins for tristate buffer sda_oen/scl_oen, sda_0/scl_o and sda_i/scl_
 Earlier we used a pullup resistor on the VCC end, and towards the ground, there was no resistance. Hence the path with low resistance had higher priority and zero was dominant. Now, in order to make i3c as dominant '1' remove the pullup resistor on the VCC end and place the pulldown resistor towards the ground end. Hence the path for flow on current(data) is easy towards the VCC, Hence logic 1 may have higher priority compared to logic '0'.   
 
 
-  ##Can one master talk to another master or one slave talk to another in i2c protocol?   
+## Can one master talk to another master or one slave talk to another in i2c protocol?   
 The concept of master and slave is based on the addresses. 
 
-##Features  
+## Features  
 * Two wire communication so less space,less power,less interconnections.
-*It is a true multi-controller bus, including collision detection and arbitration to prevent
+* It is a true multi-controller bus, including collision detection and arbitration to prevent
 data corruption if two or more controllers simultaneously initiate data transfer.
-*Serial, 8-bit oriented, bidirectional data transfers can be made at up to 100 kbit/s in the
+* Serial, 8-bit oriented, bidirectional data transfers can be made at up to 100 kbit/s in the
 Standard-mode, up to 400 kbit/s in the Fast-mode, up to 1 Mbit/s in Fast-mode Plus, or
 up to 3.4 Mbit/s in the High-speed mode.
 * Serial, 8-bit oriented, unidirectional data transfers up to 5 Mbit/s in Ultra Fast-mode  
