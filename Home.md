@@ -8,7 +8,8 @@ I2c has extra start and stop bits called overhead bits. By default SDA and SCL l
 **START CONDITION :** SDA = logic 0;  SCL = logic 1;       
 **STOP CONDITION :** SDA = logic 1;   SCL = logic 1;    
 
-## Is there any device in i2c to give priority to the master during arbitration?      
+## Is there any device in i2c to give priority to the master during arbitration?  
+     
  NO, there is no external device for arbitration. In i2c masters doesn't have any priority, but priority is known by the slave address. Slaves which has most zeores in their address, and the during transfer of addresses from masters on the SDA bus, the first master which transfers the data '0' will have higher priority.     
 
 ## How data transfer is terminated by least priority master.  
@@ -26,10 +27,19 @@ I2c device has tristate buffer, which drives certain datas or values from master
 
 (..............................................diagram)                        
 
-There are 3 pins for tristate buffer sda_oen/scl_oen, sda_0/scl_o and sda_i/scl_i. Let us see how datas are driven on SDA bus. if sda_oen is logic '1', tristate buffer is turned on and the value which is given at the input pin will be driven at the output pin as well. if sda_oen is logic '0', then the tristate buffer is turned off hence there will be no flow of data from input pin to output pin.   
+There are 3 pins for tristate buffer sda_oen/scl_oen, sda_0/scl_o and sda_i/scl_i. Let us see how datas are driven on SDA bus. if sda_oen is logic '1', tristate buffer is turned on and the value which is given at the input pin will be driven at the output pin as well. if sda_oen is logic '0', then the tristate buffer is turned off hence there will be no flow of data from the input pin to the output pin.   
     
-**For logic '1' on SDA** : `sda_oen = 0 `; `sda_o = x `; `sda_i = Z` ; so value 'Z' is driven on the SDA bus which gets connected to the vcc end and hence logic '1' will be transferred on SDA bus. As there is pull resistor "Rp" the current will be limited and prevents damaging of device.                
-**For logic '0' on SDA**: `sda_oen = 1 `; `sda_o = 0`; `sda_i = 0 `; so value '0' is driven on the SDA bus which gets connected to the Gnd end and hence logic '0' will be transferred on SDA bus. As there is no resistance in this path the current flow happens very easily.
+**For logic '1' on SDA** : `sda_oen = 0 `; `sda_o = x `; `sda_i = Z` ; so value 'Z' is driven on the SDA bus which gets connected to the VCC end and hence logic '1' will be transferred on SDA bus. As there is a pullup resistor "Rp" the current will be limited and prevents damage of the device.                
+**For logic '0' on SDA**: `sda_oen = 1 `; `sda_o = 0`; `sda_i = 0 `; so value '0' is driven on the SDA bus which gets connected to the Gnd end and hence logic '0' will be transferred on SDA bus. As there is no resistance in this path the current flow happens very easily.    
+
+## How can you make i3c as dominant 1.   
+ 
+Earlier we used a pullup resistor on the VCC end, and towards the ground, there was no resistance. Hence the path with low resistance had higher priority and zero was dominant. Now, in order to make i3c as dominant '1' remove the pullup resistor on the VCC end and place the pulldown resistor towards the ground end. Hence the path for flow on current(data) is easy towards the VCC, Hence logic 1 may have higher priority compared to logic '0'.   
+
+
+  
+    
+
     
       
   
